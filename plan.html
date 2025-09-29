@@ -1,0 +1,2312 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lộ trình Chiến lược Mở rộng B2C (Q3 2025 - Q3 2026) - Phiên bản Có Thể Chỉnh Sửa</title>
+    <style>
+        /* KIỂU CƠ BẢN */
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f0f2f5;
+            margin: 0;
+            padding: 20px;
+            color: #333;
+            min-width: 1900px; /* Force wide landscape view */
+        }
+
+        .container {
+            max-width: 1900px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        /* TIÊU ĐỀ GÓC NHÌN & BỐ CỤC */
+        .perspective-label {
+            text-align: center;
+            margin: 40px 0 20px;
+        }
+
+        .perspective-tag {
+            display: inline-block;
+            padding: 12px 35px;
+            border-radius: 50px;
+            color: white;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            font-size: 1.3em;
+        }
+
+        /* Màu Sắc Góc Nhìn */
+        .financial-tag { background: linear-gradient(90deg, #FFA500 0%, #FFD700 100%); }
+        .customer-tag { background: linear-gradient(90deg, #FF6B6B 0%, #FFB6B6 100%); }
+        .internal-tag { background: linear-gradient(90deg, #4ECDC4 0%, #A3F7B5 100%); }
+        .learning-tag { background: linear-gradient(90deg, #AA96DA 0%, #C3B1E1 100%); }
+        .root-tag { background: linear-gradient(135deg, #8B7355 0%, #6B5344 100%) !important; }
+
+        /* BỐ CỤC PHẦN (Mô phỏng Cấu trúc Cây) */
+        .perspective-section {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: nowrap;
+            padding: 20px 0;
+            margin-bottom: 20px;
+            overflow-x: auto; /* Cho phép cuộn ngang nếu màn hình nhỏ */
+        }
+
+        .branch-box {
+            width: calc(25% - 20px); /* 4 hộp mỗi hàng cho Khách hàng/Nội bộ */
+            margin: 10px;
+            position: relative;
+            min-width: 400px; 
+            flex-shrink: 0;
+        }
+        
+        .learning-branch-box {
+            width: calc(20% - 20px); /* 5 hộp mỗi hàng cho L&G */
+            min-width: 350px;
+            margin: 10px;
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        .branch-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+            border: 2px solid #ddd;
+            height: 100%;
+        }
+
+        .branch-card h3 {
+            margin-top: 0;
+            color: #2c3e50;
+            font-size: 1.6em;
+            border-bottom: 3px solid #f0f2f5;
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+
+        /* SỐ LIỆU & TIẾN ĐỘ */
+        .task-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+        .stat {
+            text-align: center;
+            flex-grow: 1;
+        }
+        .stat-number {
+            font-size: 1.8em;
+            font-weight: bold;
+            display: block;
+        }
+        .stat-label {
+            font-size: 0.9em;
+            color: #777;
+        }
+
+        .progress-bar-container {
+            background-color: #eee;
+            border-radius: 10px;
+            height: 25px;
+            margin-bottom: 15px;
+            overflow: hidden;
+            border: 1px solid #ccc;
+        }
+        .progress-bar {
+            color: white;
+            text-align: center;
+            font-weight: bold;
+            font-size: 0.9em;
+            line-height: 25px;
+            transition: width 0.5s;
+        }
+
+        /* DANH SÁCH NHIỆM VỤ (TASK LIST) */
+        .task-list {
+            padding-top: 10px;
+            max-height: 450px;
+            overflow-y: auto;
+            border-top: 1px solid #eee;
+        }
+        
+        .phase-header {
+            font-weight: bold;
+            color: #2c3e50;
+            margin-top: 18px;
+            font-size: 1.1em;
+            padding: 8px 0;
+            border-bottom: 2px dashed #ddd;
+        }
+        .team-header {
+            font-weight: 600;
+            color: #3498db;
+            margin-top: 10px;
+            font-size: 1em;
+        }
+        
+        /* NEW TASK ITEM STYLING (Task item with checkbox/percent) */
+        .task-item-row {
+            display: flex;
+            align-items: center;
+            padding: 3px 0;
+            list-style: none; /* Remove default list style */
+            font-size: 0.9em;
+        }
+
+        .task-item-content {
+            display: flex;
+            align-items: center;
+            width: 100%;
+            margin-left: -15px; /* Adjust for list style appearance */
+        }
+
+        .task-checkbox {
+            margin: 0 5px 0 0;
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        .task-percent-input {
+            width: 45px;
+            padding: 3px;
+            margin-right: 10px;
+            text-align: center;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 0.9em;
+        }
+        
+        /* KIỂU ĐÁNH DẤU (Status markers are now only for the text) */
+        .task-item-content .task-item {
+            font-weight: normal !important; /* Reset font weight */
+            color: #333 !important; /* Reset color */
+        }
+
+        .task-item-content .done-item::before {
+            color: #28a745;
+            font-weight: bold;
+        }
+        .task-item-content .in-progress-item::before {
+            color: #ffc107;
+            font-weight: bold;
+        }
+        .task-item-content .default-item::before, .task-item-content .todo-item::before {
+            content: '◻️ ';
+            color: #6c757d;
+        }
+        .task-item-content .october-priority-item::before {
+            color: #8B4513;
+        }
+
+
+        .update-note {
+            font-weight: bold;
+            color: #e67e22;
+            font-size: 0.9em;
+            margin-top: 8px;
+            border: 1px dashed #f0ad4e;
+            padding: 5px;
+            border-radius: 5px;
+            background: #fff8e1;
+        }
+
+        /* MŨI TÊN LIÊN KẾT */
+        .link-arrow {
+            text-align: center;
+            font-size: 3em;
+            color: #667eea;
+            margin: -20px 0;
+            font-weight: 100;
+        }
+
+        /* TÓM TẮT & CHÚ GIẢI */
+        .summary-section {
+            margin-top: 50px;
+            padding: 40px;
+            background: #ffffff;
+            border-radius: 20px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            border: 1px solid #ddd;
+        }
+        .summary-section h3 {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .legend-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            gap: 30px;
+            margin-top: 30px;
+        }
+        .legend-item {
+            display: flex;
+            align-items: center;
+            padding: 15px 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            min-width: 250px;
+        }
+        .legend-color {
+            width: 25px;
+            height: 25px;
+            border-radius: 5px;
+            margin-right: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <h1 style="text-align: center; color: #2c3e50; font-size: 2.5em; margin-bottom: 10px;">LỘ TRÌNH CHIẾN LƯỢC MỞ RỘNG B2C</h1>
+        <h2 style="text-align: center; color: #667eea; font-size: 1.5em; margin-top: 0; border-bottom: 2px solid #667eea; padding-bottom: 20px;">Q3 2025 - Q3 2026</h2>
+        
+        <div class="perspective-label">
+            <div class="perspective-tag financial-tag">GÓC NHÌN TÀI CHÍNH (FINANCIAL) | Mục tiêu: 20B+ VND Q2 2026</div>
+        </div>
+        
+        <div class="link-arrow">↓</div>
+        
+        <div class="perspective-label">
+            <div class="perspective-tag customer-tag">GÓC NHÌN KHÁCH HÀNG (CUSTOMER)</div>
+        </div>
+
+        <div class="perspective-section customer-section">
+            
+            <div class="branch-box" style="border-top: 5px solid #FF6B6B;">
+                <div class="branch-card" id="obj-customer-1" data-total-tasks="20">
+                    <h3>Nhận diện & Nhận thức Thương hiệu</h3>
+                    <div class="task-stats">
+                        <div class="stat">
+                            <span class="stat-number" style="color: #FF6B6B;">20</span>
+                            <span class="stat-label">Nhiệm vụ còn lại</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number task-progress-percent" style="color: #FF6B6B;">13.75%</span>
+                            <span class="stat-label">Tiến độ Ước tính</span>
+                        </div>
+                    </div>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar" style="width: 13.75%; background: linear-gradient(90deg, #FF6B6B, #EE5A6F);">13.75%</div>
+                    </div>
+                    <div class="timeline-badge">Q3 2025 - Q2 2026 (Giai đoạn Trọng tâm)</div>
+
+                    <ul class="task-list">
+                        <div class="phase-header">Q2 2025 - Q3 2025 (12 tasks)</div>
+                        <div class="team-header">Đội Marketing (10 nhiệm vụ)</div>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="75" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item in-progress-item">Chiến dịch thương hiệu đa thành phố (Định vị thương hiệu)</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" checked disabled onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="100" class="task-percent-input" disabled oninput="updateTaskProgress(this, true)">
+                                <span class="task-item done-item">Mở rộng tiếp thị kỹ thuật số (Kế hoạch Nội dung)</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Chương trình hợp tác thương hiệu</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Tài trợ & sự kiện</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Mở rộng chương trình đại sứ</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Sản xuất nội dung video</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Chiến dịch SEO & SEM</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Podcast & xuất hiện trên truyền thông</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Theo dõi nhận diện thương hiệu</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Sáng kiến xây dựng cộng đồng</span>
+                            </div>
+                        </li>
+                        <div class="team-header">Đội BD (2 nhiệm vụ)</div>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" checked disabled onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="100" class="task-percent-input" disabled oninput="updateTaskProgress(this, true)">
+                                <span class="task-item done-item">Quan hệ đối tác đồng thương hiệu chiến lược (Đối tác Gym)</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Chương trình hiển thị thương hiệu doanh nghiệp</span>
+                            </div>
+                        </li>
+                        <div class="phase-header">Q4 2025 - Q2 2026 (8 tasks)</div>
+                        <div class="team-header">Đội Marketing (7 nhiệm vụ)</div>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Dẫn đầu thương hiệu khu vực</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Chiến dịch thương hiệu quốc gia</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Chiến lược phát triển thương hiệu</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Chuẩn bị thương hiệu quốc tế</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Tính nhất quán thương hiệu nhượng quyền</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Chương trình giải thưởng & công nhận</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Giám sát sức khỏe thương hiệu</span>
+                            </div>
+                        </li>
+                        <div class="team-header">Đội BD (1 nhiệm vụ)</div>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Quan hệ đối tác thương hiệu xuyên biên giới</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="branch-box" style="border-top: 5px solid #FF6B6B;">
+                <div class="branch-card" id="obj-customer-2" data-total-tasks="20">
+                    <h3>Giá trị Trọn đời Khách hàng (CLV)</h3>
+                    <div class="task-stats">
+                        <div class="stat">
+                            <span class="stat-number" style="color: #FF6B6B;">20</span>
+                            <span class="stat-label">Nhiệm vụ còn lại</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number task-progress-percent" style="color: #FF6B6B;">3.75%</span>
+                            <span class="stat-label">Tiến độ Ước tính</span>
+                        </div>
+                    </div>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar" style="width: 3.75%; background: linear-gradient(90deg, #FF6B6B, #EE5A6F);">3.75%</div>
+                    </div>
+                    <div class="timeline-badge">Q3 2025 - Q2 2026 (Giai đoạn Trọng tâm)</div>
+                    
+                    <ul class="task-list">
+                        <div class="phase-header">Q2 2025 - Q3 2025 (10 tasks)</div>
+                        <div class="team-header">Đội Sản phẩm (6 nhiệm vụ)</div>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Tái cơ cấu menu để tăng lợi nhuận</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Thử nghiệm dịch vụ đăng ký</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Chiến lược ưu đãi giới hạn thời gian</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="75" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item in-progress-item">Đổi mới sản phẩm mới (Thử nghiệm Thanh Protein)</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Mở rộng tùy chọn cá nhân hóa</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Tối ưu hóa phễu mua hàng kỹ thuật số</span>
+                            </div>
+                        </li>
+                        <div class="team-header">Đội Marketing (4 nhiệm vụ)</div>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Tinh chỉnh mô hình dự đoán CLV</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Tin nhắn upsell tự động</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Định giá dịch vụ theo cấp độ</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Tiếp thị phân khúc giá trị cao</span>
+                            </div>
+                        </li>
+                        <div class="phase-header">Q4 2025 - Q2 2026 (10 tasks)</div>
+                        <div class="team-header">Đội Sản phẩm (5 nhiệm vụ)</div>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Phát triển menu nhượng quyền cao cấp</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Điều chỉnh sản phẩm quốc tế</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Upsell dịch vụ có hỗ trợ công nghệ</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Khám phá các mảng dịch vụ mới</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Chiến lược tăng trưởng CLV dài hạn</span>
+                            </div>
+                        </li>
+                        <div class="team-header">Đội Marketing (5 nhiệm vụ)</div>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Phân khúc CLV dự đoán</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Triển khai định giá động</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Công cụ đề xuất sản phẩm chéo</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Chiến lược bán hàng đăng ký B2B</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Mô hình định giá dựa trên giá trị</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="branch-box" style="border-top: 5px solid #FF6B6B;">
+                <div class="branch-card" id="obj-customer-3" data-total-tasks="25">
+                    <h3>Giữ chân Khách hàng</h3>
+                    <div class="task-stats">
+                        <div class="stat">
+                            <span class="stat-number" style="color: #FF6B6B;">25</span>
+                            <span class="stat-label">Nhiệm vụ còn lại</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number task-progress-percent" style="color: #FF6B6B;">7.00%</span>
+                            <span class="stat-label">Tiến độ Ước tính</span>
+                        </div>
+                    </div>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar" style="width: 7.00%; background: linear-gradient(90deg, #FF6B6B, #EE5A6F);">7.00%</div>
+                    </div>
+                    <div class="timeline-badge">Q3 2025 - Q2 2026 (Giai đoạn Trọng tâm)</div>
+
+                    <ul class="task-list">
+                        <div class="phase-header">Q2 2025 - Q3 2025 (12 tasks)</div>
+                        <div class="team-header">Đội Marketing (10 nhiệm vụ)</div>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Chương trình khách hàng thân thiết đa cấp</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Công cụ cá nhân hóa nâng cao</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Kích hoạt giữ chân tự động</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="75" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item in-progress-item">Lập bản đồ hành trình khách hàng V2 (Đang xây dựng)</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Phân tích tỉ lệ rời bỏ khách hàng dự đoán</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Mở rộng chương trình giới thiệu</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Mô hình hóa giá trị trọn đời khách hàng</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Tích hợp ứng dụng khách hàng thân thiết</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Chiến dịch hàng rào địa lý (Geo-fencing)</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Chiến lược giành lại khách hàng</span>
+                            </div>
+                        </li>
+                        <div class="team-header">Đội Vận hành (2 nhiệm vụ)</div>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Quy trình phục hồi dịch vụ</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" checked disabled onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="100" class="task-percent-input" disabled oninput="updateTaskProgress(this, true)">
+                                <span class="task-item done-item">Kiểm toán chất lượng nhất quán (qua SOPs)</span>
+                            </div>
+                        </li>
+                        <div class="phase-header">Q4 2025 - Q2 2026 (13 tasks)</div>
+                        <div class="team-header">Đội Marketing (10 nhiệm vụ)</div>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Siêu cá nhân hóa qua AI</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Chuẩn bị chương trình khách hàng thân thiết quốc tế</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Tối ưu hóa CLV nâng cao</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Ra mắt đội ngũ thành công khách hàng</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Hỗ trợ khách hàng thân thiết nhượng quyền</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Tích hợp mô hình đăng ký</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Chương trình ủng hộ khách hàng</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Kiếm tiền từ dữ liệu khách hàng thân thiết</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Phát triển API giữ chân khách hàng</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Chiến lược định giá dự đoán</span>
+                            </div>
+                        </li>
+                        <div class="team-header">Đội Vận hành (3 nhiệm vụ)</div>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Tính nhất quán trải nghiệm cửa hàng</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Giải quyết khiếu nại nhanh chóng</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Vòng lặp phản hồi sau dịch vụ</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="branch-box" style="border-top: 5px solid #FF6B6B;">
+                <div class="branch-card" id="obj-customer-4" data-total-tasks="22">
+                    <h3>Xuất sắc về Trải nghiệm Khách hàng (CX)</h3>
+                    <div class="task-stats">
+                        <div class="stat">
+                            <span class="stat-number" style="color: #FF6B6B;">22</span>
+                            <span class="stat-label">Nhiệm vụ còn lại</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number task-progress-percent" style="color: #FF6B6B;">6.8%</span>
+                            <span class="stat-label">Tiến độ Ước tính</span>
+                        </div>
+                    </div>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar" style="width: 6.8%; background: linear-gradient(90deg, #FF6B6B, #EE5A6F);">6.8%</div>
+                    </div>
+                    <div class="timeline-badge">Q3 2025 - Q2 2026 (Giai đoạn Trọng tâm)</div>
+
+                    <ul class="task-list">
+                        <div class="phase-header">Q2 2025 - Q3 2025 (12 tasks)</div>
+                        <div class="team-header">Đội Vận hành (8 nhiệm vụ)</div>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="75" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item in-progress-item">Tối ưu hóa tốc độ dịch vụ (Pha chế chuẩn + 5S)</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Tự động hóa hành trình CX</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Đào tạo lãnh đạo CX khu vực</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="75" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item in-progress-item">Kiểm toán chất lượng nâng cao (Checklist QC)</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Hệ thống quản lý hàng đợi</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Tính năng dự đoán thời gian chờ</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Mở rộng chương trình khách hàng bí mật</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Chương trình khen thưởng CX cho nhân viên</span>
+                            </div>
+                        </li>
+                        <div class="team-header">Đội Công nghệ (4 nhiệm vụ)</div>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Trải nghiệm cá nhân hóa trong ứng dụng</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Hỗ trợ khách hàng bằng Chatbot/AI MVP</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Tích hợp trải nghiệm IoT tại cửa hàng</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Phân tích dịch vụ theo thời gian thực</span>
+                            </div>
+                        </li>
+                        <div class="phase-header">Q4 2025 - Q2 2026 (10 tasks)</div>
+                        <div class="team-header">Đội Vận hành (6 nhiệm vụ)</div>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Kiểm toán tiêu chuẩn CX nhượng quyền</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Giải quyết vấn đề dịch vụ dự đoán</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Dịch vụ tự động cấp cửa hàng</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Chuẩn bị tiêu chuẩn CX quốc tế</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Cung cấp dịch vụ cao cấp</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Đường ống đổi mới dịch vụ</span>
+                            </div>
+                        </li>
+                        <div class="team-header">Đội Công nghệ (4 nhiệm vụ)</div>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Nền tảng dữ liệu CX hợp nhất</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Hỗ trợ theo thời gian thực được hỗ trợ bởi AI</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Trải nghiệm cửa hàng thực tế tăng cường</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Tích hợp O2O liền mạch</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <div class="link-arrow">↓</div>
+
+        <div class="perspective-label">
+            <div class="perspective-tag internal-tag">GÓC NHÌN QUY TRÌNH NỘI BỘ (INTERNAL PROCESS)</div>
+        </div>
+        
+        <div class="perspective-section internal-section">
+            <div class="branch-box" style="border-top: 5px solid #4ECDC4;">
+                <div class="branch-card" id="obj-internal-1" data-total-tasks="27">
+                    <h3>Xuất sắc trong Vận hành</h3>
+                    <div class="task-stats">
+                        <div class="stat">
+                            <span class="stat-number" style="color: #4ECDC4;">27</span>
+                            <span class="stat-label">Nhiệm vụ còn lại</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number task-progress-percent" style="color: #4ECDC4;">9.25%</span>
+                            <span class="stat-label">Tiến độ Ước tính</span>
+                        </div>
+                    </div>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar" style="width: 9.25%; background: linear-gradient(90deg, #4ECDC4, #44A08D);">9.25%</div>
+                    </div>
+                    <div class="timeline-badge">Q3 2025 - Q2 2026 (Giai đoạn Trọng tâm)</div>
+
+                    <ul class="task-list">
+                        <div class="phase-header">Q2 2025 - Q3 2025 (15 tasks)</div>
+                        <div class="team-header">Đội Vận hành (15 nhiệm vụ)</div>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Vận hành tại các thành phố cấp 2</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Mạng lưới bếp tối (Dark kitchen)</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Tối ưu hóa hiệu suất 20+ cửa hàng</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Bảo trì dự đoán</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Các trung tâm cung ứng khu vực</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Quản lý khủng hoảng</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Hậu cần đa cửa hàng</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="75" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item in-progress-item">Hệ thống QC nâng cao (Checklist QC)</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Quản lý hiệu suất nhân viên</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="75" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item in-progress-item">Chương trình đào tạo chéo (Đào tạo Dinh dưỡng)</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Sáng kiến bền vững</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item october-priority-item">Tối ưu hóa Chi phí (Cần làm tháng 10 - Theo dõi chi phí/ly)</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Mở rộng vận hành giao hàng</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" checked disabled onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="100" class="task-percent-input" disabled oninput="updateTaskProgress(this, true)">
+                                <span class="task-item done-item">Năng suất bếp (qua 5S & Pha chế chuẩn)</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Bảo trì thiết bị</span>
+                            </div>
+                        </li>
+                        <div class="phase-header">Q4 2025 - Q2 2026 (12 tasks)</div>
+                        <div class="team-header">Đội Vận hành (12 nhiệm vụ)</div>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item october-priority-item">Regional Hubs (Cần làm tháng 10 - Lập kế hoạch Hà Nội/Đà Nẵng)</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Hỗ trợ vận hành nhượng quyền</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Mở rộng 25 cửa hàng</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Tự động hóa sản xuất</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Triển khai bền vững</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Chuỗi cung ứng đa khu vực</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Chứng nhận ISO</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Tính liên tục kinh doanh</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Hậu cần xuyên khu vực</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Chứng nhận xuất sắc</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Vận hành xanh</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Tiêu chuẩn quốc tế</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="branch-box" style="border-top: 5px solid #4ECDC4;">
+                <div class="branch-card" id="obj-internal-2" data-total-tasks="17">
+                    <h3>Phát triển Sản phẩm/Dịch vụ</h3>
+                    <div class="task-stats">
+                        <div class="stat">
+                            <span class="stat-number" style="color: #4ECDC4;">17</span>
+                            <span class="stat-label">Nhiệm vụ còn lại</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number task-progress-percent" style="color: #4ECDC4;">4.4%</span>
+                            <span class="stat-label">Tiến độ Ước tính</span>
+                        </div>
+                    </div>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar" style="width: 4.4%; background: linear-gradient(90deg, #4ECDC4, #44A08D);">4.4%</div>
+                    </div>
+                    <div class="timeline-badge">Q3 2025 - Q2 2026 (Giai đoạn Trọng tâm)</div>
+
+                    <ul class="task-list">
+                        <div class="phase-header">Q2 2025 - Q3 2025 (9 tasks)</div>
+                        <div class="team-header">Đội R&D (6 nhiệm vụ)</div>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Bản địa hóa menu khu vực</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="75" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item in-progress-item">Phát triển thực phẩm chức năng (Thử nghiệm Thanh Protein)</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Ra mắt sản phẩm theo mùa</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Tối ưu hóa danh mục sản phẩm</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Phân tích sở thích khẩu vị khách hàng</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Tối ưu hóa dinh dưỡng</span>
+                            </div>
+                        </li>
+                        <div class="team-header">Đội Vận hành (3 nhiệm vụ)</div>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Quy trình triển khai sản phẩm mới</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Tối ưu hóa quy trình làm việc nhà bếp</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Tối ưu hóa chi phí sản phẩm</span>
+                            </div>
+                        </li>
+                        <div class="phase-header">Q4 2025 - Q2 2026 (8 tasks)</div>
+                        <div class="team-header">Đội R&D (5 nhiệm vụ)</div>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Dòng sản phẩm có nguồn gốc thực vật</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Nghiên cứu thành phần bền vững</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Điều chỉnh menu quốc tế</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Cấp sản phẩm cao cấp</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Mở rộng phòng thí nghiệm đổi mới</span>
+                            </div>
+                        </li>
+                        <div class="team-header">Đội Vận hành (3 nhiệm vụ)</div>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Hỗ trợ sản phẩm nhượng quyền</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Mở rộng tính nhất quán sản phẩm</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Tiêu chuẩn sản phẩm đa khu vực</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="branch-box" style="border-top: 5px solid #4ECDC4;">
+                <div class="branch-card" id="obj-internal-3" data-total-tasks="18">
+                    <h3>Tiếp thị & Bán hàng</h3>
+                    <div class="task-stats">
+                        <div class="stat">
+                            <span class="stat-number" style="color: #4ECDC4;">18</span>
+                            <span class="stat-label">Nhiệm vụ còn lại</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number task-progress-percent" style="color: #4ECDC4;">0.00%</span>
+                            <span class="stat-label">Tiến độ Ước tính</span>
+                        </div>
+                    </div>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar" style="width: 0.00%; background: linear-gradient(90deg, #4ECDC4, #44A08D);">0.00%</div>
+                    </div>
+                    <div class="timeline-badge">Q3 2025 - Q2 2026 (Giai đoạn Trọng tâm)</div>
+
+                    <ul class="task-list">
+                        <div class="phase-header">Q2 2025 - Q3 2025 (10 tasks)</div>
+                        <div class="team-header">Đội Marketing (6 nhiệm vụ)</div>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Tối ưu hóa hỗn hợp tiếp thị</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Phân tích hiệu suất kênh</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Mô hình hóa phân bổ</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Khung thử nghiệm A/B</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Tối ưu hóa ngân sách tiếp thị</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Công cụ hỗ trợ bán hàng</span>
+                            </div>
+                        </li>
+                        <div class="team-header">Đội BD (4 nhiệm vụ)</div>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Mở rộng bán hàng B2B</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Quản lý đối tác kênh</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Quản lý tài khoản doanh nghiệp</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Tối ưu hóa doanh thu đối tác</span>
+                            </div>
+                        </li>
+                        <div class="phase-header">Q4 2025 - Q2 2026 (8 tasks)</div>
+                        <div class="team-header">Đội Marketing (5 nhiệm vụ)</div>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item october-priority-item">Tự động hóa tiếp thị nâng cao (Cần làm tháng 10)</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Chấm điểm khách hàng tiềm năng dự đoán</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Quản lý chiến dịch đa khu vực</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Tối ưu hóa vận hành tiếp thị</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Hỗ trợ tiếp thị nhượng quyền</span>
+                            </div>
+                        </li>
+                        <div class="team-header">Đội BD (3 nhiệm vụ)</div>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Chương trình bán hàng doanh nghiệp lớn</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Chiến lược bán hàng quốc tế</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Quản lý tài khoản chiến lược</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="branch-box" style="border-top: 5px solid #4ECDC4;">
+                <div class="branch-card" id="obj-internal-4" data-total-tasks="18">
+                    <h3>Cơ sở hạ tầng Công nghệ</h3>
+                    <div class="task-stats">
+                        <div class="stat">
+                            <span class="stat-number" style="color: #4ECDC4;">18</span>
+                            <span class="stat-label">Nhiệm vụ còn lại</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number task-progress-percent" style="color: #4ECDC4;">4.1%</span>
+                            <span class="stat-label">Tiến độ Ước tính</span>
+                        </div>
+                    </div>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar" style="width: 4.1%; background: linear-gradient(90deg, #4ECDC4, #44A08D);">4.1%</div>
+                    </div>
+                    <div class="timeline-badge">Q3 2025 - Q2 2026 (Giai đoạn Trọng tâm)</div>
+
+                    <ul class="task-list">
+                        <div class="phase-header">Q2 2025 - Q3 2025 (10 tasks)</div>
+                        <div class="team-header">Đội Công nghệ (10 nhiệm vụ)</div>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Phát triển nền tảng AI/ML</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item october-priority-item">Hệ thống tích hợp IoT (Cần làm tháng 10 - KDS, POS thông minh)</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Xử lý dữ liệu theo thời gian thực</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Mở rộng hệ sinh thái API</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="75" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item in-progress-item">Ứng dụng di động v2.0 (Tích hợp Blend It App)</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Tối ưu hóa hiệu suất</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Tự động hóa CI/CD nâng cao</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Triển khai đa khu vực</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Nâng cao bảo mật</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Giảm nợ công nghệ</span>
+                            </div>
+                        </li>
+                        <div class="phase-header">Q4 2025 - Q2 2026 (8 tasks)</div>
+                        <div class="team-header">Đội Công nghệ (8 nhiệm vụ)</div>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Phát triển siêu ứng dụng</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Triển khai Blockchain</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Triển khai điện toán biên</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Cơ sở hạ tầng quốc tế</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Nền tảng công nghệ nhượng quyền</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Bảo mật & tuân thủ nâng cao</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Tối ưu hóa khả năng mở rộng</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Lộ trình công nghệ 2027+</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <div class="link-arrow">↓</div>
+
+        <div class="perspective-label">
+            <div class="perspective-tag learning-tag">GÓC NHÌN HỌC HỎI & PHÁT TRIỂN (LEARNING & GROWTH)</div>
+        </div>
+        
+        <div class="perspective-section learning-section">
+            <div class="learning-branch-box" style="border-top: 5px solid #AA96DA;">
+                <div class="branch-card" id="obj-learning-1" data-total-tasks="14">
+                    <h3>Dữ liệu & Phân tích</h3>
+                    <div class="task-stats">
+                        <div class="stat">
+                            <span class="stat-number" style="color: #AA96DA;">14</span>
+                            <span class="stat-label">Nhiệm vụ còn lại</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number task-progress-percent" style="color: #AA96DA;">5.35%</span>
+                            <span class="stat-label">Tiến độ Ước tính</span>
+                        </div>
+                    </div>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar" style="width: 5.35%; background: linear-gradient(90deg, #AA96DA, #7B4FB8);">5.35%</div>
+                    </div>
+                    <div class="timeline-badge">Q3 2025 - Q2 2026</div>
+
+                    <ul class="task-list">
+                        <div class="phase-header">Q2 2025 - Q3 2025 (8 tasks)</div>
+                        <div class="team-header">Đội Tài chính & BI (6 nhiệm vụ)</div>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Mô hình phân tích dự đoán</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Phân khúc nâng cao</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="75" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item in-progress-item">Mở rộng Business Intelligence (Mô hình Ngân sách 2025)</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Quản lý chất lượng dữ liệu</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Phân tích tự phục vụ</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Phân tích hiệu suất</span>
+                            </div>
+                        </li>
+                        <div class="team-header">Đội Công nghệ (2 nhiệm vụ)</div>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Thiết lập cơ sở hạ tầng ML</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Triển khai Data Lake</span>
+                            </div>
+                        </li>
+                        <div class="phase-header">Q4 2025 - Q2 2026 (6 tasks)</div>
+                        <div class="team-header">Đội Tài chính & BI (4 nhiệm vụ)</div>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Mô hình AI/ML nâng cao</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Phân tích đa khu vực</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Phân tích đề xuất</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Chiến lược kiếm tiền từ dữ liệu</span>
+                            </div>
+                        </li>
+                        <div class="team-header">Đội Công nghệ (2 nhiệm vụ)</div>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Nền tảng ML nâng cao</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Công cụ phân tích theo thời gian thực</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="learning-branch-box" style="border-top: 5px solid #AA96DA;">
+                <div class="branch-card" id="obj-learning-2" data-total-tasks="15">
+                    <h3>Hiểu biết về Dữ liệu & Văn hóa Agile</h3>
+                    <div class="task-stats">
+                        <div class="stat">
+                            <span class="stat-number" style="color: #AA96DA;">15</span>
+                            <span class="stat-label">Nhiệm vụ còn lại</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number task-progress-percent" style="color: #AA96DA;">0.00%</span>
+                            <span class="stat-label">Tiến độ Ước tính</span>
+                        </div>
+                    </div>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar" style="width: 0.00%; background: linear-gradient(90deg, #AA96DA, #7B4FB8);">0.00%</div>
+                    </div>
+                    <div class="timeline-badge">Q3 2025 - Q2 2026</div>
+
+                    <ul class="task-list">
+                        <div class="phase-header">Q2 2025 - Q3 2025 (9 tasks)</div>
+                        <div class="team-header">Đội HR & Lãnh đạo (6 nhiệm vụ)</div>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Khung mở rộng Agile</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Xây dựng đội ngũ đa chức năng</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Đào tạo phân tích nâng cao</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Kỹ năng trực quan hóa dữ liệu</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Tối ưu hóa nguồn lực</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Chứng nhận năng lực phân tích</span>
+                            </div>
+                        </li>
+                        <div class="team-header">Đội Công nghệ (3 nhiệm vụ)</div>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Quy trình Agile trong phát triển sản phẩm</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Đào tạo quản lý dự án Agile</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Đánh giá văn hóa Agile</span>
+                            </div>
+                        </li>
+                        <div class="phase-header">Q4 2025 - Q2 2026 (6 tasks)</div>
+                        <div class="team-header">Đội HR & Lãnh đạo (4 nhiệm vụ)</div>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Văn hóa dữ liệu toàn công ty</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Khung Agile nhượng quyền</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Chương trình phát triển lãnh đạo</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Đào tạo ra quyết định dựa trên dữ liệu</span>
+                            </div>
+                        </li>
+                        <div class="team-header">Đội Công nghệ (2 nhiệm vụ)</div>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Tự động hóa luồng dữ liệu</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Mở rộng học tập dựa trên AI</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="learning-branch-box" style="border-top: 5px solid #AA96DA;">
+                <div class="branch-card" id="obj-learning-3" data-total-tasks="11">
+                    <h3>Quy trình Tinh gọn & Đổi mới</h3>
+                    <div class="task-stats">
+                        <div class="stat">
+                            <span class="stat-number" style="color: #AA96DA;">11</span>
+                            <span class="stat-label">Nhiệm vụ còn lại</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number task-progress-percent" style="color: #AA96DA;">0.00%</span>
+                            <span class="stat-label">Tiến độ Ước tính</span>
+                        </div>
+                    </div>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar" style="width: 0.00%; background: linear-gradient(90deg, #AA96DA, #7B4FB8);">0.00%</div>
+                    </div>
+                    <div class="timeline-badge">Q3 2025 - Q2 2026</div>
+
+                    <ul class="task-list">
+                        <div class="phase-header">Q2 2025 - Q3 2025 (6 tasks)</div>
+                        <div class="team-header">Đội R&D & Vận hành (4 nhiệm vụ)</div>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item october-priority-item">Nghiên cứu Thị trường & Đối thủ (Cần làm tháng 10)</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Đào tạo Lean Six Sigma</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Sáng kiến tối ưu hóa quy trình</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Áp dụng công nghệ đổi mới</span>
+                            </div>
+                        </li>
+                        <div class="team-header">Đội Công nghệ (2 nhiệm vụ)</div>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Tích hợp Phản hồi Khách hàng trong đổi mới</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Tối ưu hóa quy trình R&D</span>
+                            </div>
+                        </li>
+                        <div class="phase-header">Q4 2025 - Q2 2026 (5 tasks)</div>
+                        <div class="team-header">Đội R&D & Vận hành (3 nhiệm vụ)</div>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Phòng thí nghiệm đổi mới</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Áp dụng mô hình sản xuất tinh gọn</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Tự động hóa phát hiện lãng phí</span>
+                            </div>
+                        </li>
+                        <div class="team-header">Đội Công nghệ (2 nhiệm vụ)</div>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Quản lý ý tưởng đổi mới</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Thử nghiệm các công nghệ mới</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="learning-branch-box" style="border-top: 5px solid #AA96DA;">
+                <div class="branch-card" id="obj-learning-4" data-total-tasks="10">
+                    <h3>Định vị Thị trường & Mô hình Kinh doanh</h3>
+                    <div class="task-stats">
+                        <div class="stat">
+                            <span class="stat-number" style="color: #AA96DA;">10</span>
+                            <span class="stat-label">Nhiệm vụ còn lại</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number task-progress-percent" style="color: #AA96DA;">0.00%</span>
+                            <span class="stat-label">Tiến độ Ước tính</span>
+                        </div>
+                    </div>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar" style="width: 0.00%; background: linear-gradient(90deg, #AA96DA, #7B4FB8);">0.00%</div>
+                    </div>
+                    <div class="timeline-badge">Q3 2025 - Q2 2026</div>
+
+                    <ul class="task-list">
+                        <div class="phase-header">Q2 2025 - Q3 2025 (4 tasks)</div>
+                        <div class="team-header">Đội BD (4 nhiệm vụ)</div>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item october-priority-item">Mô hình kinh doanh nhượng quyền (Cần làm tháng 10)</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Chiến lược gia nhập thị trường</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Khung M&A chiến lược</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Định vị dẫn đầu thị trường khu vực</span>
+                            </div>
+                        </li>
+                        <div class="phase-header">Q4 2025 - Q2 2026 (6 tasks)</div>
+                        <div class="team-header">Đội BD (4 nhiệm vụ)</div>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Mô hình mở rộng quốc tế</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Cơ cấu nhượng quyền nâng cao</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Tìm kiếm đối tác chiến lược</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Mô hình định giá toàn cầu</span>
+                            </div>
+                        </li>
+                        <div class="team-header">Đội Marketing (2 nhiệm vụ)</div>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Định vị thương hiệu quốc gia</span>
+                            </div>
+                        </li>
+                        <li class="task-item-row">
+                            <div class="task-item-content">
+                                <input type="checkbox" class="task-checkbox" onchange="updateTaskProgress(this)">
+                                <input type="number" min="0" max="100" value="0" class="task-percent-input" oninput="updateTaskProgress(this, true)">
+                                <span class="task-item default-item">Chiến lược đa thị trường</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="learning-branch-box" style="width: calc(20% - 20px); visibility: hidden;"></div>
+        </div>
+
+        <div class="perspective-label">
+            <div class="perspective-tag root-tag">NỀN TẢNG CHIẾN LƯỢC (Giá trị cốt lõi, Tầm nhìn, Văn hóa)</div>
+        </div>
+        
+        <div class="summary-section">
+            
+            <div style="background: #fff8e1; padding: 25px; border-radius: 10px; margin-bottom: 20px; border: 2px solid #f0ad4e;">
+                <h4 style="color: #6B5344; font-size: 1.2em; border-bottom: 2px solid #ddd; padding-bottom: 10px;">NỀN TẢNG CHIẾN LƯỢC (ROOT)</h4>
+                
+                <ul class="task-list" style="list-style-type: none; padding-left: 0;">
+                    
+                    <li class="team-header" style="margin-top: 10px; color: #8B7355;">TẦM NHÌN (VISION)</li>
+                    <li class="default-item" style="margin-left: 15px;">Trở thành chuỗi cửa hàng F&B cung cấp dinh dưỡng lành mạnh hàng đầu Việt Nam, đạt **20B+ VND vào Q2 2026**.</li>
+                    
+                    <li class="team-header" style="margin-top: 15px; color: #8B7355;">GIÁ TRỊ CỐT LÕI (CORE VALUES)</li>
+                    <li class="default-item" style="margin-left: 15px;">**Khách hàng làm trọng tâm:** Tập trung vào trải nghiệm (CX) và Giá trị trọn đời (CLV).</li>
+                    <li class="default-item" style="margin-left: 15px;">**Tinh gọn & Đổi mới:** Đảm bảo Xuất sắc trong Vận hành và liên tục phát triển sản phẩm/mô hình mới.</li>
+                    <li class="default-item" style="margin-left: 15px;">**Văn hóa Dữ liệu:** Ra quyết định dựa trên Phân tích dự đoán và Hiểu biết về Dữ liệu (BI/ML).</li>
+
+                    <li class="team-header" style="margin-top: 15px; color: #8B7355;">VĂN HÓA (CULTURE)</li>
+                    <li class="default-item" style="margin-left: 15px;">Áp dụng **Văn hóa Agile** và **Quy trình Tinh gọn** trong toàn bộ tổ chức.</li>
+
+                    <hr style="border-top: 1px dashed #f0ad4e; margin: 25px 0;">
+                    
+                    <li class="team-header" style="margin-top: 15px; color: #e67e22; font-size: 1.2em; border-bottom: 2px solid #ddd; padding-bottom: 10px; font-weight: bold;">CÁC HOẠT ĐỘNG TRỌNG TÂM QUÝ GẦN NHẤT (Ưu tiên Tháng 10/2025)</li>
+                    
+                    <li class="october-priority-item" style="margin-left: 15px;">Vận hành: **Tối ưu hóa Chi phí** (Theo dõi chi phí/ly) [Góc nhìn Nội bộ]</li>
+                    <li class="october-priority-item" style="margin-left: 15px;">Vận hành: Lập kế hoạch **Regional Hubs** (Hà Nội/Đà Nẵng) [Góc nhìn Nội bộ]</li>
+                    <li class="october-priority-item" style="margin-left: 15px;">Công nghệ: Tích hợp Hệ thống **IoT** (KDS, POS thông minh) [Góc nhìn Nội bộ]</li>
+                    <li class="october-priority-item" style="margin-left: 15px;">Tiếp thị: Khởi động **Tự động hóa tiếp thị** nâng cao [Góc nhìn Nội bộ]</li>
+                    <li class="october-priority-item" style="margin-left: 15px;">R&D/L&G: Tiến hành **Nghiên cứu Thị trường & Đối thủ** [Góc nhìn Học hỏi]</li>
+                    <li class="october-priority-item" style="margin-left: 15px;">BD/L&G: Khởi động **Mô hình kinh doanh nhượng quyền** [Góc nhìn Học hỏi]</li>
+                </ul>
+                
+            </div>
+
+            <div class="legend-grid">
+                <div class="legend-item">
+                    <div class="legend-color" style="background-color: #8B4513;"></div>
+                    <span>**Ưu tiên Tháng 10** (Nâu đỏ)</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background-color: #28a745;"></div>
+                    <span>**Hoàn thành** (Xanh lá)</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background-color: #ffc107;"></div>
+                    <span>**Đang tiến triển** (Vàng cam)</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background-color: #6c757d;"></div>
+                    <span>**Cần làm/Đang chờ** (Xám)</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        function updateTaskProgress(element, isInput = false) {
+            const row = element.closest('.task-item-row');
+            if (!row) return;
+
+            const checkbox = row.querySelector('.task-checkbox');
+            const percentInput = row.querySelector('.task-percent-input');
+            
+            // 1. Handle Checkbox/Input Interaction
+            if (!isInput) {
+                // If checkbox is clicked
+                if (checkbox.checked) {
+                    percentInput.value = 100;
+                    percentInput.disabled = true;
+                } else {
+                    percentInput.disabled = false;
+                    // Reset to 0 if previously 100, or keep existing in-progress value
+                    if (percentInput.value == 100) {
+                        percentInput.value = 0;
+                    }
+                }
+            } else {
+                // If percentage input is changed
+                let percentValue = parseInt(percentInput.value);
+                if (isNaN(percentValue) || percentValue < 0) percentValue = 0;
+                if (percentValue > 100) percentValue = 100;
+                percentInput.value = percentValue;
+                
+                if (percentValue === 100) {
+                    checkbox.checked = true;
+                    percentInput.disabled = true; // Disable if explicitly set to 100
+                } else if (percentValue < 100) {
+                    checkbox.checked = false;
+                    percentInput.disabled = false;
+                }
+            }
+
+            // 2. Recalculate Parent Objective Progress
+            const branchCard = element.closest('.branch-card');
+            if (!branchCard) return;
+
+            const totalTasks = parseInt(branchCard.getAttribute('data-total-tasks'));
+            if (isNaN(totalTasks) || totalTasks === 0) return;
+
+            const allPercentInputs = branchCard.querySelectorAll('.task-percent-input');
+            let sumOfPercentages = 0;
+
+            allPercentInputs.forEach(input => {
+                const percent = parseInt(input.value);
+                if (!isNaN(percent)) {
+                    sumOfPercentages += percent;
+                }
+            });
+
+            // Formula: (Sum of Completion % of all tasks) / (Total number of tasks * 100%)
+            const totalMax = totalTasks * 100;
+            const overallProgress = (sumOfPercentages / totalMax) * 100;
+            const progressDisplay = overallProgress.toFixed(2) + '%';
+            const progressWidth = overallProgress.toFixed(2) + '%';
+            
+            // Update UI
+            const progressBar = branchCard.querySelector('.progress-bar');
+            const progressPercentText = branchCard.querySelector('.task-progress-percent');
+
+            if (progressBar) {
+                progressBar.style.width = progressWidth;
+                progressBar.textContent = progressDisplay;
+            }
+            if (progressPercentText) {
+                progressPercentText.textContent = progressDisplay;
+            }
+        }
+        
+        // Initial setup: Run calculation for all objectives when the page loads
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('.branch-card').forEach(card => {
+                // Find any input inside the card and trigger calculation on its parent
+                const initialElement = card.querySelector('.task-percent-input');
+                if (initialElement) {
+                    // Pass the element to the function to trigger the initial calculation
+                    updateTaskProgress(initialElement, true);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
